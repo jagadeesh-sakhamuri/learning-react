@@ -47,8 +47,6 @@ const Heading = () => (
 );
 const Footer = ()=>(
     <div>{Heading()}</div>
-    
-    // <h1>copyrights reserved</h1>
 );
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
