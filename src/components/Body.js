@@ -56,11 +56,6 @@ const Body = () => {
      const [filteredRestaurant,setFilteredRestaurant]=useState([]);
     //let listofRestaurants= []; // normal Variable
 
-    // normal JS varibale 
-    // let listofRestaurantsJS= [{
-    //     type:"restuarant",
-    //     data:{ ... }
-    // }];
 
     const [searchText , setSearchText] = useState("");
 
@@ -74,7 +69,7 @@ const Body = () => {
             "https://www.swiggy.com/dapi/restaurants/list/v5?lat=12.9352403&lng=77.624532"
         );
         const json = await data.json();
-        console.log(json);
+        // console.log(json);
         // setListOfRestaurants(json.data.cards[2].data.data.cards);
 
         // ✅ Extract restaurants safely from Swiggy API
@@ -91,10 +86,6 @@ const Body = () => {
         setFilteredRestaurant(restaurants);
     };
 
-    //conditional rendering
-    // if(listOfRestaurants.length===0){
-    //     return <Shimmer/>
-    // }
 
     return listOfRestaurants.length===0 ? (<Shimmer/>) : (
         <div className="body">

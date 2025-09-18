@@ -4,7 +4,6 @@ import { useState } from "react";
 
 const Header = ()=>{
 
-    // let btnName = "Login";
     const [btnName,setBtnName]=useState("Login");
 
     return(
@@ -26,6 +25,5 @@ const Header = ()=>{
     </div>
     );
 };
-
 
 export default Header;
