@@ -4,7 +4,7 @@ import Shimmer from "./Shimmer";
 
 const Body = () => {
 
-    // STATE varibale - super powerful variable ( FOR THIS WE USE REACT HOOK )
+    // STATE variable - super powerful variable ( FOR THIS WE USE REACT HOOK )
     // it is used to create Local State Variable
     // const [listOfRestaurants, setListOfRestaurants] = useState([
     //     {
@@ -53,6 +53,7 @@ const Body = () => {
     //     }
     // ]); // State Variable
      const [listOfRestaurants, setListOfRestaurants] = useState([]);
+     const [filteredRestaurant,setFilteredRestaurant]=useState([]);
     //let listofRestaurants= []; // normal Variable
 
     // normal JS varibale 
@@ -60,6 +61,8 @@ const Body = () => {
     //     type:"restuarant",
     //     data:{ ... }
     // }];
+
+    const [searchText , setSearchText] = useState("");
 
     //useEffect()
     useEffect(() => {
@@ -85,27 +88,40 @@ const Body = () => {
         console.log(restaurants);
          // ✅ API already has info object → directly set
         setListOfRestaurants(restaurants);
+        setFilteredRestaurant(restaurants);
     };
 
-    if(listOfRestaurants.length===0){
-        return <Shimmer/>
-    }
+    //conditional rendering
+    // if(listOfRestaurants.length===0){
+    //     return <Shimmer/>
+    // }
 
-    return (
+    return listOfRestaurants.length===0 ? (<Shimmer/>) : (
         <div className="body">
-            <div className="search">Search</div>
             <div className="filter">
+                <div className="search-div">
+                    <input type="text" className="search-box" value={searchText} onChange={(e)=>{
+                        setSearchText(e.target.value);
+                    }}/>
+                    <button className="search-btn" onClick={()=>{
+                        //filter the resturant cards and update the UI
+                        //search text (data/value of input box)
+                        const filteredRestaurant = listOfRestaurants.filter((res)=> res.info.name.toLowerCase().includes(searchText.toLowerCase()));
+                        setFilteredRestaurant(filteredRestaurant);
+                        console.log(searchText); 
+                    }}>Search</button>
+                </div> 
                 <button className="filter-btn" onClick={() => {
                     // Filter logic here
 
                     const filteredList = listOfRestaurants.filter((res) => res.info.avgRating > 4.5);
                     // console.log(listOfRestaurants);
-                    setListOfRestaurants(filteredList);
+                    setFilteredRestaurant(filteredList);
 
                 }}> Top Rated Restaurants</button>
             </div>
             <div className="res-container">
-                {listOfRestaurants.map((restaurant) => {
+                {filteredRestaurant.map((restaurant) => {
                     return <RestaurantCard key={restaurant.info.id} resData={restaurant} />
                 })}
 
