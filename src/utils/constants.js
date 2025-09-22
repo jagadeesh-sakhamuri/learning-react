@@ -3,5 +3,6 @@ export const LOGO_URL = "https://images.unsplash.com/photo-1546069901-ba9599a7e6
 // Base URL for Swiggy images
 export const SWIGGY_IMG_CDN = "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_264,h_288,c_fill/";
 
+export const MENU_API = "https://www.swiggy.com/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=12.9352403&lng=77.624532&restaurantId=";
 // in default export we can only export one 
 // in named export we can export multiple things from same file

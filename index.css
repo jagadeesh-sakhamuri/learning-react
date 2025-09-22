@@ -80,3 +80,9 @@
 .filter{
     display:flex;
 }
+
+.user-card{
+    padding: 5px;
+    margin :10px;
+    border:1px solid black;
+}

@@ -1,5 +1,6 @@
 import RestaurantCard from "./RestaurantCard";
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import Shimmer from "./Shimmer";
 
 const Body = () => {
@@ -69,9 +70,9 @@ const Body = () => {
             "https://www.swiggy.com/dapi/restaurants/list/v5?lat=12.9352403&lng=77.624532"
         );
         const json = await data.json();
-        // console.log(json);
+        console.log(json);
         // setListOfRestaurants(json.data.cards[2].data.data.cards);
-
+        
         // ✅ Extract restaurants safely from Swiggy API
         const restaurantsCard = json?.data?.cards.find(
             (card) => card?.card?.card?.gridElements?.infoWithStyle?.restaurants
@@ -113,7 +114,8 @@ const Body = () => {
             </div>
             <div className="res-container">
                 {filteredRestaurant.map((restaurant) => {
-                    return <RestaurantCard key={restaurant.info.id} resData={restaurant} />
+                    return <Link key={restaurant.info.id} to={"/restaurant/" + restaurant.info.id }><RestaurantCard  resData={restaurant} /></Link>
+                    // internally Link uses Anchor Tag . Link is given by react-router-dom
                 })}
 
                 {/* <RestaurantCard/>
