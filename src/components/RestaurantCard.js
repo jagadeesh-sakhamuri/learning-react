@@ -24,4 +24,19 @@ const RestaurantCard = (props)=>{
     );
 };
 
+
+// higher order component 
+
+// input - restuarnt card ==> resturantcardPromoted
+
+export const withPromotedLabel = (RestaurantCard)=>{
+    return (props)=>{
+        return (
+            <div>
+                <label className="veg">VEG </label>
+                <RestaurantCard {...props}/>
+            </div>
+        );
+    }
+}
 export default RestaurantCard;

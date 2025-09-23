@@ -1,4 +1,4 @@
-import RestaurantCard from "./RestaurantCard";
+import RestaurantCard , {withPromotedLabel} from "./RestaurantCard";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Shimmer from "./Shimmer";
@@ -60,6 +60,8 @@ const Body = () => {
 
     const [searchText , setSearchText] = useState("");
 
+    const RestaurantCardPromoted = withPromotedLabel(RestaurantCard);
+
     //useEffect()
     useEffect(() => {
         fetchData();
@@ -114,7 +116,7 @@ const Body = () => {
             </div>
             <div className="res-container">
                 {filteredRestaurant.map((restaurant) => {
-                    return <Link key={restaurant.info.id} to={"/restaurant/" + restaurant.info.id }><RestaurantCard  resData={restaurant} /></Link>
+                    return <Link key={restaurant.info.id} to={"/restaurant/" + restaurant.info.id }> {restaurant.info.veg ? <RestaurantCardPromoted resData={restaurant}/> : <RestaurantCard  resData={restaurant} />}</Link>
                     // internally Link uses Anchor Tag . Link is given by react-router-dom
                 })}
 
